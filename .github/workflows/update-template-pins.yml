@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  PINACT_VERSION: v4.1.0
+  PINACT_VERSION: v5.0.2
 
 jobs:
   update-pins:
