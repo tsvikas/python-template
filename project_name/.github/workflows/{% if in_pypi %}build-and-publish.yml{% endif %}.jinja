@@ -24,6 +24,8 @@ env:
 
 jobs:
   ci:
+    # `$/` is GitHub's self-repository syntax, not a typo for `./`; zizmor's self-repository audit requires it.
+    # https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/
     uses: $/.github/workflows/ci.yml
 
   build-and-inspect-package:
