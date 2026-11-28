@@ -71,7 +71,7 @@ repos:
       - id: sync-pre-commit-deps
         args: [--yaml-mapping, '2', --yaml-sequence, '4', --yaml-offset, '2']
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.12.23
+    rev: 0.13.10
     hooks:
       - id: uv-lock
 
@@ -116,16 +116,16 @@ repos:
 
   # python formatting and linting
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.0
+    rev: 26.10.1
     hooks:
       - id: black
   - repo: https://github.com/adamchainz/blacken-docs
     rev: 1.20.0
     hooks:
       - id: blacken-docs
-        additional_dependencies: [black==26.10.0]
+        additional_dependencies: [black==26.10.1]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.10
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         alias: ruff-isort
@@ -134,7 +134,7 @@ repos:
       - id: ruff-check
         types_or: [python, pyi, jupyter, pyproject]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.0
+    rev: v2.4.1
     hooks:
       - id: mypy
         name: mypy (without imports)
@@ -142,12 +142,12 @@ repos:
 
   # validate schema
   - repo: https://github.com/abravalheri/validate-pyproject
-    rev: "0.26"
+    rev: "v0.27"
     hooks:
       - id: validate-pyproject
         additional_dependencies: ['validate-pyproject-schema-store[all]']
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.2
+    rev: 0.40.0
     hooks:
       - id: check-dependabot
       - id: check-github-actions
@@ -155,11 +155,11 @@ repos:
       - id: check-readthedocs
   # Maintained fork of rhysd/actionlint (inactive since 2026-04), supports `uses: $/`
   - repo: https://github.com/kjanat/actionlint
-    rev: v1.17.0
+    rev: v1.17.1
     hooks:
       - id: actionlint
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.30.1
+    rev: v1.33.1
     hooks:
       - id: zizmor
 
@@ -171,7 +171,7 @@ repos:
 
   # spell checks
   - repo: https://github.com/adhtruong/mirrors-typos
-    rev: v1.50.3
+    rev: v1.52.2
     hooks:
       - id: typos
   - repo: https://github.com/codespell-project/codespell
