@@ -58,6 +58,15 @@ format_tool = "black"
 [output.".ctt/bare"]
 jupyter_files = "forbid"
 
+[output.".ctt/proprietary"]
+license = "Proprietary"  # has no LICENSE file
+_post_tasks = [
+  "git init",  # required to run uv
+  "VIRTUAL_ENV='' uv run just init",
+  "VIRTUAL_ENV='' uv run just lint test",
+  "uv build",
+]
+
 [output.".ctt/docs"]
 in_pypi = true
 in_rtd = true
