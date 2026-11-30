@@ -11,7 +11,7 @@ build-backend = "hatchling.build"
 dynamic = ["version"]
 name = "{{ project_name }}"
 description = "{{ package_description }}"
-license = "{{ license }}"
+license = "{{ "LicenseRef-Proprietary" if license == "Proprietary" else license }}"
 license-files = ["LICEN[CS]E*"]
 readme = "README.md"
 authors = [
