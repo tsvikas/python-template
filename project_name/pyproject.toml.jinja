@@ -1,8 +1,8 @@
 [build-system]
 {%- if get_package_version_from_vcs %}
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling >=1.27", "hatch-vcs"]
 {%- else %}
-requires = ["hatchling"]
+requires = ["hatchling >=1.27"]
 {%- endif %}
 build-backend = "hatchling.build"
 
