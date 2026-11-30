@@ -14,6 +14,10 @@ _post_tasks = [
   "VIRTUAL_ENV='' uv run just build-docs",
   "VIRTUAL_ENV='' uv run just deps-audit",
 
+  # build the package, and check that the license is included
+  "uv build",
+  "python3 -m zipfile -l dist/*.whl | grep 'dist-info/licenses/LICENSE'",
+
   # check the editing tasks
   "VIRTUAL_ENV='' uv run just quick-tools",
   "VIRTUAL_ENV='' uv run just format",
