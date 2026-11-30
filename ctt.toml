@@ -14,6 +14,10 @@ _post_tasks = [
   "VIRTUAL_ENV='' uv run just build-docs",
   "VIRTUAL_ENV='' uv run just deps-audit",
 
+  # build the package, and check that the license is included
+  "uv build",
+  "python3 -m zipfile -l dist/*.whl | grep 'dist-info/licenses/LICENSE'",
+
   # check the editing tasks
   "VIRTUAL_ENV='' uv run just quick-tools",
   "VIRTUAL_ENV='' uv run just format",
@@ -53,6 +57,15 @@ format_tool = "black"
 
 [output.".ctt/bare"]
 jupyter_files = "forbid"
+
+[output.".ctt/proprietary"]
+license = "Proprietary"  # has no LICENSE file
+_post_tasks = [
+  "git init",  # required to run uv
+  "VIRTUAL_ENV='' uv run just init",
+  "VIRTUAL_ENV='' uv run just lint test",
+  "uv build",
+]
 
 [output.".ctt/docs"]
 in_pypi = true
