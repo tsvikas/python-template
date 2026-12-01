@@ -1,0 +1,10 @@
+# Working on {{ project_name }}
+
+- See `CONTRIBUTING.md` for the development setup and all the commands.
+- Set up once: `uv run just prepare`.
+- Before finishing: `uv run just format lint test`. While working: `uv run just quick-tools`.
+- One test: `uv run pytest tests/test_x.py::test_name`. One hook: `uv run prek run HOOK`.
+- Dependencies: `uv add`; update with `uv run just deps-update`. Don't edit `uv.lock` by hand.
+- Python >=3.{{ python_min }}, fully typed (mypy strict), Google-style docstrings.
+- Ruff selects ALL: fix the finding rather than adding `noqa`.
+- Pytest treats warnings as errors, and runs doctests in `src/`.

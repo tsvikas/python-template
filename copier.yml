@@ -1,5 +1,7 @@
 _min_copier_version: 9.5.0
 _subdirectory: project_name
+_skip_if_exists:
+  - CLAUDE.md  # for project-specific notes
 
 user_name:
   type: str
