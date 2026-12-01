@@ -168,6 +168,8 @@ jobs:
           --cov-report=term
           --cov-report=xml
           --junitxml=junit.xml
+          --durations=5
+          --durations-min=0.5
       - name: Upload test results to Codecov
         if: ${{ !cancelled() && steps.run_tests.conclusion != 'skipped' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -239,7 +241,14 @@ jobs:
         run: uv pip list
       - name: Run tests
         if: ${{ steps.install_packages.outcome == 'success' }}
-        run: uv run --no-sync -- pytest --cov-branch --cov-report=xml --junitxml=junit.xml
+        run: >-
+          uv run --no-sync --
+          pytest
+          --cov-branch
+          --cov-report=xml
+          --junitxml=junit.xml
+          --durations=5
+          --durations-min=0.5
     {%- endraw %}
 
   pass:
