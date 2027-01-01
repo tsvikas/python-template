@@ -1,0 +1,5 @@
+rules:
+  unpinned-uses:
+    ignore:
+      # Hooks are pinned by tag: sync-with-uv writes versions from uv.lock as tags.
+      - .pre-commit-config.yaml

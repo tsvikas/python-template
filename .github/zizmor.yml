@@ -1,0 +1,5 @@
+rules:
+  unpinned-uses:
+    ignore:
+      # Hooks are pinned by tag: pre-commit.ci's autoupdate writes tags.
+      - .pre-commit-config.yaml
