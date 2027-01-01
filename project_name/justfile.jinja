@@ -9,15 +9,16 @@ alias q := quick-tools
 
 ### run once after init/clone ###
 
+# A global pre-commit hook cannot pass before the secrets baseline exists, so skip it until then
 # Initialize a new project
 init: && prepare
   git init
-  git commit --allow-empty -m "Initial commit"
+  git commit --no-verify --allow-empty -m "Initial commit"
   git add --all
-  git commit -m "🚀 Initialized project using https://github.com/tsvikas/python-template"
+  git commit --no-verify -m "🚀 Initialized project using https://github.com/tsvikas/python-template"
   just deps-update
   git add --all
-  [ -z "$(git status --porcelain)" ] || git commit -m "⬆️ Updated project dependencies"
+  [ -z "$(git status --porcelain)" ] || git commit --no-verify -m "⬆️ Updated project dependencies"
   uvx --from detect-secrets detect-secrets-hook $(git ls-files)
   uvx --from detect-secrets detect-secrets scan > .secrets.baseline
   git add .secrets.baseline
