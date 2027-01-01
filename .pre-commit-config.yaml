@@ -2,6 +2,7 @@ exclude: ^.cruft.json|.copier-answers.yml$
 
 # prek update config (pre-commit warns about this key, and ignores it)
 update:
+  freeze: true
   repos:
     # the fork also moves minor tags (v1.17) to off-branch commits for its Docker
     # action; only take exact releases
@@ -10,7 +11,7 @@ update:
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       # filesystem
       - id: check-illegal-windows-names
@@ -48,7 +49,7 @@ repos:
       - id: pretty-format-json
         exclude_types: [jupyter]
   - repo: https://github.com/pre-commit/pygrep-hooks
-    rev: v1.10.0
+    rev: 3a6eb0fadf60b3cccfd80bad9dbb6fae7e47b316  # frozen: v1.10.0
     hooks:
       # python
       - id: python-check-blanket-noqa
@@ -66,12 +67,12 @@ repos:
 
   # environment manager
   - repo: https://github.com/pre-commit/sync-pre-commit-deps
-    rev: v0.0.5
+    rev: 497f8ebf9d58162bb5898e3973a633d31d511169  # frozen: v0.0.5
     hooks:
       - id: sync-pre-commit-deps
         args: [--yaml-mapping, '2', --yaml-sequence, '4', --yaml-offset, '2']
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.13
+    rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a  # frozen: 0.14.0
     hooks:
       - id: uv-lock
 
@@ -86,16 +87,16 @@ repos:
 
   # general formatting
   - repo: https://github.com/Lucas-C/pre-commit-hooks
-    rev: v1.5.6
+    rev: ad1b27d73581aa16cca06fc4a0761fc563ffe8e8  # frozen: v1.5.6
     hooks:
       - id: forbid-tabs
   - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
-    rev: 3.11.1
+    rev: e8b4e28241a9ae8296ba6e4a491b5da4eda73283  # frozen: 3.11.1
     hooks:
       - id: editorconfig-checker
         exclude_types: [jupyter]
   - repo: https://github.com/hukkin/mdformat
-    rev: 1.0.0
+    rev: 82912cdaea4fb830f751504486a7879c70526547  # frozen: 1.0.0
     hooks:
       - id: mdformat
         additional_dependencies:
@@ -104,28 +105,28 @@ repos:
           - mdformat-frontmatter
           - mdformat-gfm-alerts
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
     hooks:
       - id: yamllint
 
   # rst formatting
   - repo: https://github.com/PyCQA/doc8
-    rev: v2.0.0
+    rev: 2a7a5eef1de341fab48019faf3de8a64ac2ad900  # frozen: v2.0.0
     hooks:
       - id: doc8
 
   # python formatting and linting
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.12.0
+    rev: 0982bca89b7560234c1b1ff8f3144ef4165c232c  # frozen: 26.12.0
     hooks:
       - id: black
   - repo: https://github.com/adamchainz/blacken-docs
-    rev: 1.21.0
+    rev: a4325452c78e8296e792485f8d447ead5d9f8f09  # frozen: 1.21.0
     hooks:
       - id: blacken-docs
         additional_dependencies: [black==26.12.0]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
     hooks:
       - id: ruff-check
         alias: ruff-isort
@@ -134,7 +135,7 @@ repos:
       - id: ruff-check
         types_or: [python, pyi, jupyter, pyproject]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: 43728187883193f21b390f1d150b9e4c032f167a  # frozen: v2.5.0
     hooks:
       - id: mypy
         name: mypy (without imports)
@@ -142,12 +143,12 @@ repos:
 
   # validate schema
   - repo: https://github.com/abravalheri/validate-pyproject
-    rev: "v0.27"
+    rev: "82d21874c3242e4dc27bb47641c996902ef64eef"  # frozen: v0.27
     hooks:
       - id: validate-pyproject
         additional_dependencies: ['validate-pyproject-schema-store[all]']
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.40.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
     hooks:
       - id: check-dependabot
       - id: check-github-actions
@@ -155,27 +156,27 @@ repos:
       - id: check-readthedocs
   # Maintained fork of rhysd/actionlint (inactive since 2026-04), supports `uses: $/`
   - repo: https://github.com/kjanat/actionlint
-    rev: v1.17.1
+    rev: 220b76cfa568e00ed8b3c476898f849a722b88e2  # frozen: v1.17.1
     hooks:
       - id: actionlint
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.33.1
+    rev: a8821fe59d8acea05adef9c37bbe982230518200  # frozen: v1.34.0
     hooks:
       - id: zizmor
 
   # shell scripts
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
 
   # spell checks
   - repo: https://github.com/adhtruong/mirrors-typos
-    rev: v1.53.0
+    rev: 7b2ead06f58649547515ba55a998f5a380eaf414  # frozen: v1.54.0
     hooks:
       - id: typos
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
     hooks:
       - id: codespell
   - repo: local
